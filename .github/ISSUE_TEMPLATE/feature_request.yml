@@ -1,0 +1,10 @@
+name: Feature Request
+description: Propose a new value type, CLI option, or runtime validator capability.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed feature
+    validations:
+      required: true

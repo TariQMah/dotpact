@@ -1,0 +1,10 @@
+name: Bug Report
+description: Report a dotenv parsing, validation, or drift detection issue.
+labels: ["bug", "status: needs-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? (Do not paste real secrets)
+    validations:
+      required: true

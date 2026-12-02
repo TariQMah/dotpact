@@ -1,0 +1,17 @@
+name: Target / Generator Request
+description: Request a new drift-detection target or code generator (Terraform, Kubernetes, Pydantic, Go).
+labels: ["target-request", "good first issue", "help wanted"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target platform or generator
+      placeholder: "e.g. Terraform variables.tf / Kubernetes ConfigMap / Python Pydantic"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected behavior & example output
+    validations:
+      required: true
