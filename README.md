@@ -114,7 +114,7 @@ flowchart LR
     Gen --> DTS["env.d.ts (NodeJS.ProcessEnv + TypedEnv)"]
     Gen --> Docs["ENV.md (Docs Table)"]
     Contract --> Drift["dotpact drift (CI Gate)"]
-    Drift --> Code["src/** + docker-compose + GitHub Actions"]
+    Drift --> Code["src/ + docker-compose + GitHub Actions"]
 ```
 
 ---

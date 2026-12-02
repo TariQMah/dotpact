@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="dotpact — Drift-free .env & secret contract CLI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 240" width="1080" height="240" role="img" aria-label="dotpact - Drift-free .env &amp; secret contract CLI">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09131c"/>
@@ -11,23 +11,23 @@
       <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <rect width="960" height="240" rx="18" fill="url(#bg)"/>
-  <rect x="1" y="1" width="958" height="238" rx="17" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect width="1080" height="240" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1078" height="238" rx="17" fill="none" stroke="#1e293b" stroke-width="2"/>
   <g transform="translate(68,62)">
     <rect x="4" y="6" width="112" height="104" rx="14" fill="#132033" stroke="url(#accent)" stroke-width="3.5"/>
-    <text x="60" y="68" text-anchor="middle" fill="#34d399" font-family="ui-monospace,monospace" font-size="30" font-weight="800">.env</text>
+    <text x="60" y="68" text-anchor="middle" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800">.env</text>
     <line x1="26" y1="86" x2="94" y2="86" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
   </g>
-  <text x="224" y="114" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5">dotpact</text>
-  <text x="226" y="152" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="21" font-weight="500">Single-source-of-truth .env &amp; secret contract with zero drift</text>
-  <g transform="translate(226,174)">
-    <rect x="0" y="0" width="150" height="28" rx="14" fill="#162235" stroke="#283a54"/>
-    <text x="75" y="19" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="13">Drift Detection</text>
-    <rect x="162" y="0" width="152" height="28" rx="14" fill="#162235" stroke="#283a54"/>
-    <text x="238" y="19" text-anchor="middle" fill="#34d399" font-family="ui-monospace,monospace" font-size="13">Typed Runtime</text>
-    <rect x="326" y="0" width="150" height="28" rx="14" fill="#162235" stroke="#283a54"/>
-    <text x="401" y="19" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="13">Auto Codegen</text>
-    <rect x="488" y="0" width="146" height="28" rx="14" fill="#162235" stroke="#283a54"/>
-    <text x="561" y="19" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="13">0 Runtime Deps</text>
+  <text x="224" y="110" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">dotpact</text>
+  <text x="226" y="148" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="500">Single-source-of-truth .env &amp; secret contract with zero drift</text>
+  <g transform="translate(226,172)">
+    <rect x="0" y="0" width="156" height="30" rx="15" fill="#162235" stroke="#283a54"/>
+    <text x="78" y="20" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">Drift Detection</text>
+    <rect x="168" y="0" width="150" height="30" rx="15" fill="#162235" stroke="#283a54"/>
+    <text x="243" y="20" text-anchor="middle" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">Typed Runtime</text>
+    <rect x="330" y="0" width="144" height="30" rx="15" fill="#162235" stroke="#283a54"/>
+    <text x="402" y="20" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">Auto Codegen</text>
+    <rect x="486" y="0" width="152" height="30" rx="15" fill="#162235" stroke="#283a54"/>
+    <text x="562" y="20" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">0 Runtime Deps</text>
   </g>
 </svg>
