@@ -91,6 +91,22 @@ npx dotpact generate --example .env.example --types env.d.ts --docs ENV.md
 
 ---
 
+## Editor Support (JSON Schema)
+
+Add a `$schema` pointer to the top of your `env.pact.json` to get autocomplete and hover documentation in VS Code, JetBrains IDEs, and Neovim:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/musbabaff/dotpact/main/schema/env.pact.schema.json",
+  "schemaVersion": 1,
+  "variables": {}
+}
+```
+
+The schema lives in [`schema/env.pact.schema.json`](./schema/env.pact.schema.json) and ships with the npm package. `dotpact` ignores the `$schema` key at runtime.
+
+---
+
 ## Programmatic Runtime Loader
 
 ```ts
