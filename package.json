@@ -38,7 +38,7 @@
     }
   },
   "bin": {
-    "dotpact": "./dist/cli.js"
+    "dotpact": "dist/cli.js"
   },
   "files": [
     "dist",
