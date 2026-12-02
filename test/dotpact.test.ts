@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
@@ -149,6 +149,99 @@ describe("dotpact dotenv, validation, drift detection, codegen & CLI", () => {
       assert.equal(parsed.valid, true);
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("env.pact.json JSON Schema", () => {
+  const SCHEMA_PATH = resolve("schema/env.pact.schema.json");
+  const schema = JSON.parse(readFileSync(SCHEMA_PATH, "utf8")) as {
+    readonly $schema: string;
+    readonly type: string;
+    readonly required: string[];
+    readonly additionalProperties: boolean;
+    readonly properties: Record<string, { readonly const?: unknown; readonly type?: string }>;
+    readonly $defs: {
+      readonly envVarSpec: {
+        readonly type: string;
+        readonly required: string[];
+        readonly properties: Record<string, { readonly enum?: string[] }>;
+      };
+    };
+  };
+
+  const README_EXAMPLE_CONTRACT: EnvContract = {
+    schemaVersion: 1,
+    project: "acme-api",
+    variables: {
+      PORT: { type: "port", default: 3000, group: "Server", description: "HTTP listen port" },
+      DATABASE_URL: { type: "url", required: true, secret: true, group: "Database", description: "Primary Postgres connection string" },
+      LOG_LEVEL: { type: "enum", values: ["debug", "info", "warn", "error"], default: "info", group: "Server" },
+      SENTRY_DSN: { type: "url", requiredIn: ["production"], secret: true, group: "Observability" },
+    },
+  };
+
+  it("declares a draft 2020-12 schema for the EnvContract shape", () => {
+    assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
+    assert.equal(schema.type, "object");
+    assert.deepEqual(schema.required, ["schemaVersion", "variables"]);
+    assert.equal(schema.additionalProperties, false);
+    assert.equal(schema.properties.schemaVersion.const, 1);
+    assert.equal(schema.properties.project.type, "string");
+    assert.equal(schema.properties.variables.type, "object");
+  });
+
+  it("covers every EnvVarSpec field and value type", () => {
+    const spec = schema.$defs.envVarSpec;
+    assert.equal(spec.type, "object");
+    assert.deepEqual(spec.required, ["type"]);
+    assert.deepEqual(Object.keys(spec.properties).sort(), [
+      "default",
+      "deprecated",
+      "description",
+      "example",
+      "group",
+      "max",
+      "min",
+      "pattern",
+      "required",
+      "requiredIn",
+      "secret",
+      "type",
+      "values",
+    ]);
+    assert.deepEqual(spec.properties.type.enum, [
+      "string",
+      "number",
+      "integer",
+      "boolean",
+      "port",
+      "url",
+      "email",
+      "enum",
+      "json",
+      "duration",
+    ]);
+  });
+
+  it("accepts the sample contract and the README example contract", () => {
+    const rootKeys = Object.keys(schema.properties);
+    const specKeys = Object.keys(schema.$defs.envVarSpec.properties);
+    const types = schema.$defs.envVarSpec.properties.type.enum ?? [];
+    for (const contract of [SAMPLE_CONTRACT, README_EXAMPLE_CONTRACT]) {
+      for (const key of Object.keys(contract)) {
+        assert.ok(rootKeys.includes(key), "unexpected top-level key: " + key);
+      }
+      assert.equal(contract.schemaVersion, 1);
+      for (const [name, spec] of Object.entries(contract.variables)) {
+        for (const key of Object.keys(spec)) {
+          assert.ok(specKeys.includes(key), "unexpected key " + key + " in variable " + name);
+        }
+        assert.ok(types.includes(spec.type), "unknown type " + spec.type + " in variable " + name);
+        if (spec.type === "enum") {
+          assert.ok(spec.values !== undefined && spec.values.length > 0, "enum variable " + name + " needs values");
+        }
+      }
     }
   });
 });
