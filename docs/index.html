@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>dotpact — Free Online .env to TypeScript env.d.ts, env.pact.json &amp; .env.example Generator</title>
+  <meta name="description" content="Convert any .env file locally in your browser into a typed env.pact.json contract, TypeScript env.d.ts declarations, secret-safe .env.example, and Markdown ENV.md docs. Zero data uploaded." />
+  <meta property="og:title" content="dotpact — Online .env to TypeScript env.d.ts &amp; .env.example Generator" />
+  <meta property="og:description" content="Eliminate .env drift: generate env.pact.json, TypeScript env.d.ts, safe .env.example & ENV.md locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://musbabaff.github.io/dotpact/" />
+  <link rel="canonical" href="https://musbabaff.github.io/dotpact/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "dotpact",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "url": "https://musbabaff.github.io/dotpact/",
+    "codeRepository": "https://github.com/musbabaff/dotpact",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#081019; --panel:#0f172a; --border:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px 18px 64px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand h1 { margin:0; font-size:26px; letter-spacing:-0.03em; }
+    .pill { font-size:12px; padding:3px 10px; border-radius:999px; background:#162235; color:var(--accent); border:1px solid #283a54; font-family:ui-monospace,monospace; }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .nav a { color:var(--text); text-decoration:none; font-size:13px; padding:7px 12px; border:1px solid var(--border); border-radius:8px; background:var(--panel); }
+    .nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .hero { margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 20px; }
+    .hero p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+    .install { font-family:ui-monospace,monospace; font-size:13px; background:#050a10; border:1px solid var(--border); padding:9px 14px; border-radius:8px; color:var(--ok); cursor:pointer; }
+    .grid { display:grid; grid-template-columns:1fr 1.2fr; gap:18px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:5px; font-weight:600; }
+    textarea { width:100%; min-height:290px; background:#050a10; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:11px 12px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; resize:vertical; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    button { background:var(--accent); color:#041320; border:0; border-radius:8px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:13px; }
+    button.sec { background:#162235; color:var(--text); border:1px solid #283a54; font-weight:600; }
+    button.tab.active { background:var(--accent); color:#041320; border-color:var(--accent); }
+    pre { margin:0; background:#050a10; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; min-height:290px; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+    footer { margin-top:34px; color:var(--muted); font-size:13px; text-align:center; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>dotpact</h1>
+      <span class="pill">100% Local in Browser</span>
+      <span class="pill">Secret-Safe Codegen</span>
+    </div>
+    <nav class="nav">
+      <a href="https://github.com/musbabaff/dotpact">GitHub</a>
+      <a href="https://www.npmjs.com/package/dotpact">npm</a>
+      <a href="https://musbabaff.github.io/hooktape/">hooktape</a>
+      <a href="https://musbabaff.github.io/toolveil/">toolveil</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <strong>Online <code>.env</code> → <code>env.pact.json</code>, TypeScript <code>env.d.ts</code> &amp; Safe <code>.env.example</code></strong>
+      <p>Paste your <code>.env</code> below — runs 100% locally in JavaScript, automatically masks secret keys, and generates typed outputs.</p>
+    </div>
+    <code class="install" onclick="copyText('npx dotpact init && npx dotpact drift', this)">npx dotpact init &amp;&amp; npx dotpact drift</code>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <label for="envInput">Paste your .env file</label>
+      <textarea id="envInput">PORT=3000
+DATABASE_URL=postgres://admin:supersecret@localhost:5432/app
+STRIPE_SECRET_KEY=demo_secret_key_value_replace_me
+SUPPORT_EMAIL=ops@acme.dev
+ENABLE_METRICS=true
+API_TIMEOUT=30s
+LOG_LEVEL=info</textarea>
+      <button onclick="generate()">Generate Contract, Types &amp; Docs</button>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="sec tab active" id="tabDts" onclick="selectOut('dts')">env.d.ts</button>
+        <button class="sec tab" id="tabContract" onclick="selectOut('contract')">env.pact.json</button>
+        <button class="sec tab" id="tabExample" onclick="selectOut('example')">.env.example</button>
+        <button class="sec tab" id="tabMd" onclick="selectOut('md')">ENV.md</button>
+      </div>
+      <pre id="output"></pre>
+      <div style="display:flex;gap:8px">
+        <button class="sec" onclick="copyText(document.getElementById('output').textContent, this)">Copy Output</button>
+        <button class="sec" onclick="downloadCurrent()">Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Powered by <a href="https://github.com/musbabaff/dotpact">dotpact</a> (MIT, 0 runtime dependencies) · Run <code>npx dotpact drift</code> in CI to catch env drift automatically.
+  </footer>
+</div>
+
+<script>
+const SECRET_RX = /(?:SECRET|TOKEN|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY|AUTH_KEY|SIGNING_KEY|DATABASE_URL)/i;
+const outputs = { dts: '', contract: '', example: '', md: '' };
+const filenames = { dts: 'env.d.ts', contract: 'env.pact.json', example: '.env.example', md: 'ENV.md' };
+let activeKey = 'dts';
+
+function parseEnv(raw) {
+  const vars = [];
+  for (let line of raw.split(/\r?\n/)) {
+    line = line.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('export ')) line = line.slice(7).trim();
+    const eq = line.indexOf('=');
+    if (eq === -1) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1);
+    if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) vars.push([key, val]);
+  }
+  return vars;
+}
+
+function infer(name, val) {
+  const secret = SECRET_RX.test(name);
+  let type = 'string';
+  if (/_PORT$|^PORT$/i.test(name)) type = 'port';
+  else if (/_URL$|^URL$|_URI$|_ENDPOINT$/i.test(name) || /^https?:\/\/|^postgres|^redis|^mongodb/i.test(val)) type = 'url';
+  else if (/_EMAIL$|EMAIL$/i.test(name) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) type = 'email';
+  else if (val === 'true' || val === 'false') type = 'boolean';
+  else if (/^\d+(ms|s|m|h|d)$/.test(val)) type = 'duration';
+  else if (/^\d+$/.test(val)) type = 'integer';
+  return { type, required: true, ...(secret ? { secret: true } : {}), ...(!secret && val ? { example: val } : {}) };
+}
+
+function generate() {
+  const entries = parseEnv(document.getElementById('envInput').value);
+  const variables = {};
+  for (const [k, v] of entries) variables[k] = infer(k, v);
+  const contract = { schemaVersion: 1, project: 'my-app', variables };
+  outputs.contract = JSON.stringify(contract, null, 2) + '\n';
+
+  const tsType = (t) => (t === 'port' || t === 'integer' || t === 'number') ? 'number' : t === 'boolean' ? 'boolean' : 'string';
+  const typedLines = Object.entries(variables).map(([k, s]) => `  readonly ${k}: ${tsType(s.type)};`).join('\n');
+  const procLines = Object.entries(variables).map(([k]) => `    ${k}: string;`).join('\n');
+  outputs.dts = `// Generated by dotpact\nexport interface TypedEnv {\n${typedLines}\n}\n\ndeclare global {\n  namespace NodeJS {\n    interface ProcessEnv {\n${procLines}\n    }\n  }\n}\nexport {};\n`;
+
+  const exLines = ['# Generated by dotpact — secret values safely redacted', ''];
+  for (const [k, s] of Object.entries(variables)) {
+    exLines.push(`# [${s.type}${s.required ? ', required' : ''}${s.secret ? ', secret' : ''}]`);
+    exLines.push(`${k}=${s.secret ? 'change_me_' + k.toLowerCase() : (s.example || '')}`);
+    exLines.push('');
+  }
+  outputs.example = exLines.join('\n');
+
+  const mdLines = ['# Environment Variables', '', '| Variable | Type | Required | Secret |', '| :--- | :--- | :---: | :---: |'];
+  for (const [k, s] of Object.entries(variables)) {
+    mdLines.push(`| \`${k}\` | \`${s.type}\` | ${s.required ? 'Yes' : 'No'} | ${s.secret ? 'Yes' : 'No'} |`);
+  }
+  outputs.md = mdLines.join('\n') + '\n';
+  renderOut();
+}
+
+function selectOut(k) {
+  activeKey = k;
+  ['dts','contract','example','md'].forEach(x => {
+    document.getElementById('tab' + x[0].toUpperCase() + x.slice(1)).classList.toggle('active', x === k);
+  });
+  renderOut();
+}
+function renderOut() { document.getElementById('output').textContent = outputs[activeKey]; }
+function downloadCurrent() {
+  const blob = new Blob([outputs[activeKey]], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filenames[activeKey]; a.click();
+}
+function copyText(txt, el) {
+  navigator.clipboard.writeText(txt);
+  const o = el.textContent; el.textContent = 'Copied!';
+  setTimeout(() => { el.textContent = o; }, 1200);
+}
+
+document.getElementById('envInput').addEventListener('input', generate);
+generate();
+</script>
+</body>
+</html>

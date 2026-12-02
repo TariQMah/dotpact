@@ -1,0 +1,34 @@
+name: "dotpact Env Contract & Drift Gate"
+description: "Validate .env contracts and catch environment variable drift across source code, .env.example, Docker Compose & GitHub Actions."
+author: "musbabaff"
+branding:
+  icon: "check-square"
+  color: "blue"
+inputs:
+  directory:
+    description: "Project directory containing env.pact.json"
+    required: false
+    default: "."
+  contract:
+    description: "Path to env contract file"
+    required: false
+    default: "env.pact.json"
+  mode:
+    description: "Check mode: drift | check"
+    required: false
+    default: "drift"
+  stage:
+    description: "Target stage when mode=check (development, staging, production)"
+    required: false
+    default: "production"
+runs:
+  using: "composite"
+  steps:
+    - name: Run dotpact
+      shell: bash
+      run: |
+        if [ "${{ inputs.mode }}" = "check" ]; then
+          npx --yes dotpact check --contract "${{ inputs.contract }}" --stage "${{ inputs.stage }}"
+        else
+          npx --yes dotpact drift --dir "${{ inputs.directory }}" --contract "${{ inputs.contract }}"
+        fi

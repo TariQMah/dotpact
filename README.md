@@ -14,6 +14,8 @@
 
 **dotpact** is a zero-dependency `.env` and secret contract CLI + typed runtime validator that eliminates configuration drift across your codebase, `.env.example`, TypeScript `env.d.ts`, `docker-compose.yml`, and `.github/workflows/*.yml`.
 
+> **Try it live in your browser (paste `.env` → `env.d.ts` / `env.pact.json` / `.env.example`):** [musbabaff.github.io/dotpact](https://musbabaff.github.io/dotpact/)
+
 Declare your environment variables **once** in `env.pact.json`, catch missing/undeclared/unused variables in CI, and never wake up to a production crash from a forgotten env var again.
 
 ---
