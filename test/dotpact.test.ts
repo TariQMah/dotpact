@@ -186,9 +186,9 @@ describe("env.pact.json JSON Schema", () => {
     assert.equal(schema.type, "object");
     assert.deepEqual(schema.required, ["schemaVersion", "variables"]);
     assert.equal(schema.additionalProperties, false);
-    assert.equal(schema.properties.schemaVersion.const, 1);
-    assert.equal(schema.properties.project.type, "string");
-    assert.equal(schema.properties.variables.type, "object");
+    assert.equal(schema.properties.schemaVersion?.const, 1);
+    assert.equal(schema.properties.project?.type, "string");
+    assert.equal(schema.properties.variables?.type, "object");
   });
 
   it("covers every EnvVarSpec field and value type", () => {
@@ -210,7 +210,7 @@ describe("env.pact.json JSON Schema", () => {
       "type",
       "values",
     ]);
-    assert.deepEqual(spec.properties.type.enum, [
+    assert.deepEqual(spec.properties.type?.enum, [
       "string",
       "number",
       "integer",
@@ -227,7 +227,7 @@ describe("env.pact.json JSON Schema", () => {
   it("accepts the sample contract and the README example contract", () => {
     const rootKeys = Object.keys(schema.properties);
     const specKeys = Object.keys(schema.$defs.envVarSpec.properties);
-    const types = schema.$defs.envVarSpec.properties.type.enum ?? [];
+    const types = schema.$defs.envVarspec.properties.type?.enum ?? [];
     for (const contract of [SAMPLE_CONTRACT, README_EXAMPLE_CONTRACT]) {
       for (const key of Object.keys(contract)) {
         assert.ok(rootKeys.includes(key), "unexpected top-level key: " + key);
